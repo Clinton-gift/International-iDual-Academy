@@ -1,4 +1,4 @@
-const CACHE_NAME = "Constat-Rapide-cache-v1";
+const CACHE_NAME = "Idual-Academy-cache-v1";
 
 const APP_SHELL = [
   "/",

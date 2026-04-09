@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import useShouldShowPrompt from './useShouldShowPrompt';
 
-const KEY = 'constat rapide_webInstallPromptedAt';
+const KEY = 'idual academy_webInstallPromptedAt';
 
 const useWebInstallPrompt = () => {
   const [installEvt, setInstallEvt] = useState(null);

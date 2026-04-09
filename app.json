@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "constat rapide",
-    "slug": "constat-rapide",
+    "name": "Idual Academy",
+    "slug": "idual-academy",
     "icon": "./assets/icons/CUY.png",
     "platforms": ["ios", "android", "web"],
     "web": {
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/icons/yellowtaxi.png",
-      "name": "constat rapide",
-      "shortName": "constat rapide",
+      "name": "Idual Academy",
+      "shortName": "Idual Academy",
       "display": "standalone",
       "themeColor": "#024A59",
       "backgroundColor": "#ffffff",
