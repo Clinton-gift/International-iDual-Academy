@@ -113,7 +113,7 @@ function InstallPrompt({ visible, onClose, deferredEvent }) {
                       await deferredEvent.prompt();
                     }
                   } catch (error) {
-                    console.warn("Install prompt failed:", error);
+                    console.warn("Install prompt failed: - App.js:116", error);
                   } finally {
                     onClose();
                   }
@@ -152,6 +152,54 @@ export default function App() {
 
   const [showPrompt, setShowPrompt] = useState(false);
   const deferredPromptRef = useRef(null);
+
+  // Add this new useEffect after your existing install prompt useEffect
+useEffect(() => {
+  // if (Platform.OS === "web" && typeof window !== "undefined") {
+    // Clear all caches when the page loads/refreshes
+    const clearAllCaches = async () => {
+      try {
+        // Clear Cache Storage
+        if ('caches' in window) {
+          const cacheNames = await caches.keys();
+          await Promise.all(cacheNames.map(name => caches.delete(name)));
+          console.log('All caches cleared - App.js:166');
+        }
+        
+        // Unregister all service workers
+        if ('serviceWorker' in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map(reg => reg.unregister()));
+          console.log('Service workers unregistered - App.js:173');
+        }
+        
+        // Clear localStorage 
+        // localStorage.clear();
+        
+        // Clear sessionStorage 
+        // sessionStorage.clear();
+        
+      } catch (error) {
+        console.warn('Cache clearing error: - App.js:183', error);
+      }
+    };
+    
+    clearAllCaches();
+    
+    // Optional: Force reload of current page resources with cache-busting
+    const forceRefreshResources = () => {
+      const links = document.querySelectorAll('link[rel="stylesheet"]');
+      links.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && !href.includes('_v=')) {
+          link.setAttribute('href', href + (href.includes('?') ? '&' : '?') + '_v=' + Date.now());
+        }
+      });
+    };
+    
+    forceRefreshResources();
+  // }
+}, []); // Empty dependency array means this runs once when app mounts
 
   useEffect(() => {
     if (Platform.OS === "web") {
