@@ -8,9 +8,11 @@ import {
   Platform,
 } from "react-native";
 import { Ionicons, FontAwesome, MaterialIcons } from "@expo/vector-icons";
+import { useTranslation } from "../Languages/languages";
 
 export default function ContactFloatingButton() {
   const [open, setOpen] = useState(false);
+  const { t, currentLang } = useTranslation();
 
   const phoneNumber = "654459970";
   const whatsappNumber = "659514970";
@@ -20,11 +22,10 @@ export default function ContactFloatingButton() {
     () => [
       {
         key: "whatsapp",
-        label: "WhatsApp",
+        label: t("academySite.contactFloatingButton.whatsapp"),
         icon: <FontAwesome name="whatsapp" size={20} color="#25D366" />,
         onPress: async () => {
-          const message =
-            "Hello, I would like to get more information about iDual Academy.";
+          const message = t("academySite.contactFloatingButton.whatsappMessage");
           const nativeUrl = `whatsapp://send?phone=237${whatsappNumber}&text=${encodeURIComponent(
             message
           )}`;
@@ -47,10 +48,10 @@ export default function ContactFloatingButton() {
       },
       {
         key: "email",
-        label: "Send Email",
+        label: t("academySite.contactFloatingButton.sendEmail"),
         icon: <MaterialIcons name="email" size={20} color="#49A2FF" />,
         onPress: async () => {
-          const subject = "Inquiry about iDual Academy";
+          const subject = t("academySite.contactFloatingButton.emailSubject");
           const mailUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(
             subject
           )}`;
@@ -67,7 +68,7 @@ export default function ContactFloatingButton() {
         },
       },
     ],
-    []
+    [t, currentLang]
   );
 
   const handleActionPress = async (actionFn) => {

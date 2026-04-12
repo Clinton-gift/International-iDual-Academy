@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { Ionicons, MaterialCommunityIcons, Feather } from "@expo/vector-icons";
+import { useTranslation } from "../Languages/languages";
 
 const PHONE_NUMBER = "654459970";
 const WHATSAPP_NUMBER = "659514970";
@@ -20,11 +21,13 @@ const LONGITUDE = 11.520647;
 
 export default function Footer() {
   const { width } = useWindowDimensions();
+  const { t } = useTranslation();
+
   const isMobile = width < 768;
 
   const openWhatsApp = async () => {
     const message = encodeURIComponent(
-      "Hello International iDual Academy, I would like more information."
+      t("academySite.footer.whatsappMessage")
     );
 
     const appUrl = `whatsapp://send?phone=237${WHATSAPP_NUMBER}&text=${message}`;
@@ -83,23 +86,34 @@ export default function Footer() {
             />
 
             <View style={styles.logoTextBlock}>
-              <Text style={[styles.brandTitle, isMobile && styles.brandTitleMobile]}>
-                International iDual Academy
+              <Text
+                style={[
+                  styles.brandTitle,
+                  isMobile && styles.brandTitleMobile,
+                ]}
+              >
+                {t("academySite.footer.brandTitle")}
               </Text>
 
               <Text
-                style={[styles.brandSubtitle, isMobile && styles.brandSubtitleMobile]}
+                style={[
+                  styles.brandSubtitle,
+                  isMobile && styles.brandSubtitleMobile,
+                ]}
               >
-                Study from Cameroon and earn a recognized German degree with
-                strong academic guidance, scholarship support, and international
-                opportunities.
+                {t("academySite.footer.brandSubtitle")}
               </Text>
             </View>
           </View>
 
           <View style={styles.contactSection}>
-            <Text style={[styles.sectionTitle, isMobile && styles.sectionTitleMobile]}>
-              Contact
+            <Text
+              style={[
+                styles.sectionTitle,
+                isMobile && styles.sectionTitleMobile,
+              ]}
+            >
+              {t("academySite.footer.contact")}
             </Text>
 
             <View
@@ -111,7 +125,9 @@ export default function Footer() {
               <View
                 style={[
                   styles.contactItem,
-                  isMobile ? styles.contactItemMobile : styles.contactItemDesktop,
+                  isMobile
+                    ? styles.contactItemMobile
+                    : styles.contactItemDesktop,
                 ]}
               >
                 <View style={styles.iconWrap}>
@@ -119,7 +135,9 @@ export default function Footer() {
                 </View>
 
                 <View style={styles.contactTextWrap}>
-                  <Text style={styles.contactLabel}>Address</Text>
+                  <Text style={styles.contactLabel}>
+                    {t("academySite.footer.address")}
+                  </Text>
                   <Text style={styles.contactValue}>{ADDRESS}</Text>
                 </View>
               </View>
@@ -129,7 +147,9 @@ export default function Footer() {
                 activeOpacity={0.85}
                 style={[
                   styles.contactItem,
-                  isMobile ? styles.contactItemMobile : styles.contactItemDesktop,
+                  isMobile
+                    ? styles.contactItemMobile
+                    : styles.contactItemDesktop,
                 ]}
               >
                 <View style={styles.iconWrap}>
@@ -137,8 +157,12 @@ export default function Footer() {
                 </View>
 
                 <View style={styles.contactTextWrap}>
-                  <Text style={styles.contactLabel}>Directions</Text>
-                  <Text style={styles.contactValue}>Open in Google Maps</Text>
+                  <Text style={styles.contactLabel}>
+                    {t("academySite.footer.directions")}
+                  </Text>
+                  <Text style={styles.contactValue}>
+                    {t("academySite.footer.openInGoogleMaps")}
+                  </Text>
                 </View>
               </TouchableOpacity>
 
@@ -147,7 +171,9 @@ export default function Footer() {
                 activeOpacity={0.85}
                 style={[
                   styles.contactItem,
-                  isMobile ? styles.contactItemMobile : styles.contactItemDesktop,
+                  isMobile
+                    ? styles.contactItemMobile
+                    : styles.contactItemDesktop,
                 ]}
               >
                 <View style={styles.iconWrap}>
@@ -155,7 +181,9 @@ export default function Footer() {
                 </View>
 
                 <View style={styles.contactTextWrap}>
-                  <Text style={styles.contactLabel}>Call</Text>
+                  <Text style={styles.contactLabel}>
+                    {t("academySite.footer.call")}
+                  </Text>
                   <Text style={styles.contactValue}>{PHONE_NUMBER}</Text>
                 </View>
               </TouchableOpacity>
@@ -165,7 +193,9 @@ export default function Footer() {
                 activeOpacity={0.85}
                 style={[
                   styles.contactItem,
-                  isMobile ? styles.contactItemMobile : styles.contactItemDesktop,
+                  isMobile
+                    ? styles.contactItemMobile
+                    : styles.contactItemDesktop,
                 ]}
               >
                 <View style={styles.iconWrap}>
@@ -173,7 +203,9 @@ export default function Footer() {
                 </View>
 
                 <View style={styles.contactTextWrap}>
-                  <Text style={styles.contactLabel}>WhatsApp</Text>
+                  <Text style={styles.contactLabel}>
+                    {t("academySite.footer.whatsapp")}
+                  </Text>
                   <Text style={styles.contactValue}>{WHATSAPP_NUMBER}</Text>
                 </View>
               </TouchableOpacity>
@@ -183,7 +215,9 @@ export default function Footer() {
                 activeOpacity={0.85}
                 style={[
                   styles.contactItem,
-                  isMobile ? styles.contactItemMobile : styles.contactItemDesktop,
+                  isMobile
+                    ? styles.contactItemMobile
+                    : styles.contactItemDesktop,
                 ]}
               >
                 <View style={styles.iconWrap}>
@@ -195,7 +229,9 @@ export default function Footer() {
                 </View>
 
                 <View style={styles.contactTextWrap}>
-                  <Text style={styles.contactLabel}>Email</Text>
+                  <Text style={styles.contactLabel}>
+                    {t("academySite.footer.email")}
+                  </Text>
                   <Text style={styles.contactValue}>{EMAIL}</Text>
                 </View>
               </TouchableOpacity>
@@ -207,7 +243,7 @@ export default function Footer() {
 
         <View style={styles.bottomRow}>
           <Text style={styles.copyright}>
-            © 2026 International iDual Academy. All rights reserved.
+            {t("academySite.footer.copyright")}
           </Text>
         </View>
       </View>

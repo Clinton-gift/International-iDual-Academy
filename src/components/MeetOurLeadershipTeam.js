@@ -7,6 +7,7 @@ import {
   Image,
   useWindowDimensions,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const desktopBgImage = require("../../assets/desktopteambg.webp");
 const mobileBgImage = require("../../assets/mobileteambg.webp");
@@ -14,40 +15,28 @@ const andreImage = require("../../assets/AndreDestinNoubissi.webp");
 const stanleyImage = require("../../assets/StanleyMungwe.webp");
 const christianImage = require("../../assets/Christian.webp");
 
-const teamMembers = [
-  {
-    id: "andre",
-    prefix: "Dipl. Ing",
-    name: "André Noubissi",
-    role: "Coordinator & Co-founder",
-    description:
-      "Leading the vision, partnerships, and international growth of iDual Academy.",
-    image: andreImage,
-  },
-  {
-    id: "stanley",
-    prefix: "Prof. Dr.-Ing.",
-    name: "Stanley Mungwe",
-    role: "Dean of Studies & Co-Founder",
-    description:
-      "Overseeing academic quality, student guidance, and program excellence.",
-    image: stanleyImage,
-  },
-  {
-    id: "christian",
-    prefix: "",
-    name: "OSSONO ONDOUA Christian Charles, MBA",
-    role: "Secretary General",
-    description:
-      "Supporting institutional coordination and administrative excellence at iDual Academy.",
-    image: christianImage,
-  },
-];
-
 export default function MeetOurLeadershipTeam() {
   const { width } = useWindowDimensions();
+  const { t } = useTranslation();
 
   const isMobile = width < 900;
+
+  const leadershipTeam = t("academySite.leadershipTeam");
+
+  const teamMembers = [
+    {
+      ...leadershipTeam.members[0],
+      image: andreImage,
+    },
+    {
+      ...leadershipTeam.members[1],
+      image: stanleyImage,
+    },
+    {
+      ...leadershipTeam.members[2],
+      image: christianImage,
+    },
+  ];
 
   return (
     <View style={styles.section}>
@@ -60,7 +49,7 @@ export default function MeetOurLeadershipTeam() {
 
         <View style={[styles.content, isMobile && styles.contentMobile]}>
           <Text style={[styles.heading, isMobile && styles.headingMobile]}>
-            Meet Our Leadership Team
+            {t("academySite.leadershipTeam.heading")}
           </Text>
 
           {isMobile && (
@@ -210,12 +199,6 @@ const styles = StyleSheet.create({
     fontSize: 34,
     lineHeight: 42,
     marginBottom: 20,
-  },
-
-  glowLineWrap: {
-    width: "92%",
-    alignSelf: "center",
-    marginBottom: 34,
   },
 
   glowLineWrapMobile: {

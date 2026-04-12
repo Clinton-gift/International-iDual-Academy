@@ -7,6 +7,7 @@ import {
   Image,
   useWindowDimensions,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const desktopBgImage = require("../../assets/Accreditationsdesktopbgimg.webp");
 const mobileBgImage = require("../../assets/Accreditationsmobilebgimg.webp");
@@ -20,78 +21,49 @@ const accreditation6 = require("../../assets/acreditation6.webp");
 const accreditation7 = require("../../assets/acreditation7.webp");
 const accreditation8 = require("../../assets/acreditation8.webp");
 
-const accreditationCards = [
-  {
-    id: "wr",
-    image: accreditation1,
-    title: "WR (Wissenschaftsrat)",
-    subtitle: "German Council of Sciences and Humanities",
-    description:
-      "Institutional accreditation for non-state higher education institutions in Germany.",
-  },
-  {
-    id: "german-accreditation-council",
-    image: accreditation2,
-    title: "German Accreditation Council",
-    subtitle: "System Accreditation",
-    description:
-      "Confirms the university's quality assurance system meets German higher-education standards.",
-  },
-  {
-    id: "fibaa-premium",
-    image: accreditation3,
-    title: "FIBAA Premium",
-    subtitle: "Excellence in Digital Education",
-    description:
-      "Recognition for outstanding quality in digital teaching and student support.",
-  },
-  {
-    id: "qs-stars",
-    image: accreditation4,
-    title: "QS Stars",
-    subtitle: "Online Learning Rating",
-    description:
-      "A globally recognised university rating framework highlighting institutional strengths.",
-  },
-  {
-    id: "wes",
-    image: accreditation5,
-    title: "WES",
-    subtitle: "World Education Services",
-    description:
-      "Supports international recognition of IU programmes, especially for Canada and the United States.",
-  },
-  {
-    id: "eqar",
-    image: accreditation6,
-    title: "EQAR",
-    subtitle: "European Quality Assurance Register",
-    description:
-      "European trust marker connected to recognised higher-education quality assurance frameworks.",
-  },
-  {
-    id: "bga",
-    image: accreditation7,
-    title: "BGA",
-    subtitle: "Business Graduates Association",
-    description:
-      "Membership recognition linked to quality, innovation, and continuous improvement in business education.",
-  },
-  {
-    id: "che",
-    image: accreditation8,
-    title: "CHE",
-    subtitle: "Top Study Rating",
-    description:
-      "Recognition associated with strong student-focused ranking performance in Germany.",
-  },
-];
-
 export default function AccreditationsSection() {
   const { width } = useWindowDimensions();
+  const { t } = useTranslation();
 
   const isMobile = width < 900;
   const isTablet = width >= 900 && width < 1200;
+
+  const accreditationTranslations = t("academySite.accreditations");
+
+  const accreditationCards = [
+    {
+      ...accreditationTranslations.cards[0],
+      image: accreditation1,
+    },
+    {
+      ...accreditationTranslations.cards[1],
+      image: accreditation2,
+    },
+    {
+      ...accreditationTranslations.cards[2],
+      image: accreditation3,
+    },
+    {
+      ...accreditationTranslations.cards[3],
+      image: accreditation4,
+    },
+    {
+      ...accreditationTranslations.cards[4],
+      image: accreditation5,
+    },
+    {
+      ...accreditationTranslations.cards[5],
+      image: accreditation6,
+    },
+    {
+      ...accreditationTranslations.cards[6],
+      image: accreditation7,
+    },
+    {
+      ...accreditationTranslations.cards[7],
+      image: accreditation8,
+    },
+  ];
 
   return (
     <View style={styles.section}>
@@ -114,7 +86,7 @@ export default function AccreditationsSection() {
               isMobile && styles.headingMobile,
             ]}
           >
-            Accreditations
+            {t("academySite.accreditations.heading")}
           </Text>
 
           <Text
@@ -124,21 +96,25 @@ export default function AccreditationsSection() {
               isMobile && styles.descriptionMobile,
             ]}
           >
-            <Text style={styles.descriptionBold}>Cameroon: </Text>
-            International iDual Academy operates under the{" "}
             <Text style={styles.descriptionBold}>
-              Ministry of Higher Education in Cameroon
-            </Text>{" "}
-            under Authorization{" "}
-            <Text style={styles.descriptionBold}>
-              No°: 23-07753/L/MINESUP/SG/DDES/ESUP/SDA/NS
+              {t("academySite.accreditations.description.cameroonLabel")}
             </Text>
-            .{"\n\n"}
-            <Text style={styles.descriptionBold}>Germany: </Text>
-            International iDual Academy Bachelor&apos;s, Master&apos;s, and MBA
-            programmes are offered exclusively under{" "}
+            {t("academySite.accreditations.description.cameroonPart1")}
             <Text style={styles.descriptionBold}>
-              IU International University of Applied Sciences, Germany.
+              {t("academySite.accreditations.description.cameroonPart2")}
+            </Text>
+            {t("academySite.accreditations.description.cameroonPart3")}
+            <Text style={styles.descriptionBold}>
+              {t("academySite.accreditations.description.cameroonPart4")}
+            </Text>
+            {t("academySite.accreditations.description.cameroonPart5")}
+            {"\n\n"}
+            <Text style={styles.descriptionBold}>
+              {t("academySite.accreditations.description.germanyLabel")}
+            </Text>
+            {t("academySite.accreditations.description.germanyPart1")}
+            <Text style={styles.descriptionBold}>
+              {t("academySite.accreditations.description.germanyPart2")}
             </Text>
           </Text>
 

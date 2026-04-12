@@ -9,6 +9,7 @@ import {
   Linking,
   Platform,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const Maimg1 = require("../../assets/Maimg1.webp");
 const Maimg2 = require("../../assets/Maimg2.webp");
@@ -20,112 +21,59 @@ const Maimg6 = require("../../assets/Maimg6.webp");
 const Maimg7 = require("../../assets/Maimg7.webp");
 const Maimg8 = require("../../assets/Maimg8.webp");
 
-const masterData = {
-  leftGroup: [
-    {
-      title: "M.Sc. Computer Science - 120 ECTS credits",
-      image: Maimg1,
-      description:
-        "Advanced computing studies designed for deeper technical expertise and innovation.",
-      bullets: [
-        "Core master’s pathway in computer science.",
-        "120 ECTS credits.",
-        "Built for advanced technical careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "M.Sc. Cyber Security - 120 ECTS credits",
-      image: Maimg2,
-      description:
-        "Specialised learning in digital security, threat protection, and modern cyber defence.",
-      bullets: [
-        "Cyber security-focused master’s pathway.",
-        "120 ECTS credits.",
-        "Designed for security and risk roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "M.A. International Management - 120 ECTS credits",
-      image: Maimg3,
-      description:
-        "Develop global leadership, cross-border business thinking, and strategic management skills.",
-      bullets: [
-        "International management pathway.",
-        "120 ECTS credits.",
-        "Built for global leadership careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "M.A. International Management - 60 ECTS credits",
-      image: Maimg4,
-      description:
-        "A shorter international management route for advanced professional development.",
-      bullets: [
-        "Accelerated international management pathway.",
-        "60 ECTS credits.",
-        "Ideal for focused postgraduate growth.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-  ],
-  rightGroup: [
-    {
-      title: "M.Sc. Computer Science - 120 ECTS credits",
-      image: Maimg5,
-      description:
-        "A strong postgraduate route for advanced software, systems, and computing expertise.",
-      bullets: [
-        "Advanced computer science master’s degree.",
-        "120 ECTS credits.",
-        "Designed for specialist tech careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "M.Sc. Computer Science with AI - 120 ECTS credits",
-      image: Maimg6,
-      description:
-        "Combine advanced computing with artificial intelligence methods and applications.",
-      bullets: [
-        "Computer science with AI specialisation.",
-        "120 ECTS credits.",
-        "Strong fit for intelligent systems careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "M.Sc. Computer Science with Business Analytics - 120 ECTS credits",
-      image: Maimg7,
-      description:
-        "Blend computing knowledge with analytics for business strategy and decision-making.",
-      bullets: [
-        "Computer science with analytics focus.",
-        "120 ECTS credits.",
-        "Great for data-driven business technology roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "M.Sc. Computer Science with Data Science - 120 ECTS credits",
-      image: Maimg8,
-      description:
-        "Develop advanced skills in computing, data analysis, and data-driven innovation.",
-      bullets: [
-        "Computer science with data science pathway.",
-        "120 ECTS credits.",
-        "Ideal for advanced data and AI careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-  ],
-};
-
 export default function MasterPrograms({ isMobile, isTablet }) {
+  const { t } = useTranslation();
   const imageHeight = isMobile ? 150 : 255;
+
+  const masterTranslations = t("academySite.masterPrograms");
+  const exploreLabel = t("academySite.studyPrograms.exploreProgrammes");
+
+  const masterData = {
+    leftGroup: [
+      {
+        ...masterTranslations.leftGroup[0],
+        image: Maimg1,
+        buttonText: exploreLabel,
+      },
+      {
+        ...masterTranslations.leftGroup[1],
+        image: Maimg2,
+        buttonText: exploreLabel,
+      },
+      {
+        ...masterTranslations.leftGroup[2],
+        image: Maimg3,
+        buttonText: exploreLabel,
+      },
+      {
+        ...masterTranslations.leftGroup[3],
+        image: Maimg4,
+        buttonText: exploreLabel,
+      },
+    ],
+    rightGroup: [
+      {
+        ...masterTranslations.rightGroup[0],
+        image: Maimg5,
+        buttonText: exploreLabel,
+      },
+      {
+        ...masterTranslations.rightGroup[1],
+        image: Maimg6,
+        buttonText: exploreLabel,
+      },
+      {
+        ...masterTranslations.rightGroup[2],
+        image: Maimg7,
+        buttonText: exploreLabel,
+      },
+      {
+        ...masterTranslations.rightGroup[3],
+        image: Maimg8,
+        buttonText: exploreLabel,
+      },
+    ],
+  };
 
   const [leftIndex, setLeftIndex] = useState(0);
   const [leftCardWidth, setLeftCardWidth] = useState(0);
@@ -146,8 +94,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
   const whatsappNumber = "659514970";
 
   const openWhatsApp = async () => {
-    const message =
-      "Hello, I would like to get more information about iDual Academy.";
+    const message = t("academySite.hero.whatsappMessage");
 
     const nativeUrl = `whatsapp://send?phone=237${whatsappNumber}&text=${encodeURIComponent(
       message

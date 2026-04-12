@@ -6,11 +6,13 @@ import {
   ImageBackground,
   useWindowDimensions,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const aboutBottomBg = require("../../assets/aboutbottombg.webp");
 
 export default function About() {
   const { width } = useWindowDimensions();
+  const { t } = useTranslation();
 
   const isMobile = width < 900;
   const isTablet = width >= 900 && width < 1200;
@@ -38,7 +40,7 @@ export default function About() {
             isMobile && styles.titleMobile,
           ]}
         >
-          About International iDual Academy, Cameroon
+          {t("academySite.aboutSection.title")}
         </Text>
 
         <Text
@@ -48,10 +50,12 @@ export default function About() {
             isMobile && styles.paragraphMobile,
           ]}
         >
-          <Text style={styles.bold}>International iDual Academy</Text>, Cameroon
-          supports students from admission to graduation at{" "}
           <Text style={styles.bold}>
-            IU International University of Applied Sciences, Germany.
+            {t("academySite.aboutSection.paragraph1.part1")}
+          </Text>
+          {t("academySite.aboutSection.paragraph1.part2")}
+          <Text style={styles.bold}>
+            {t("academySite.aboutSection.paragraph1.part3")}
           </Text>
         </Text>
 
@@ -62,10 +66,11 @@ export default function About() {
             isMobile && styles.paragraphMobile,
           ]}
         >
-          Our model is built on the <Text style={styles.bold}>dual-study approach</Text>:
-          from day one, students begin their journey with both their academic
-          studies and a company placement. This allows them to grow in the
-          classroom and in the professional world at the same time.
+          {t("academySite.aboutSection.paragraph2.part1")}
+          <Text style={styles.bold}>
+            {t("academySite.aboutSection.paragraph2.part2")}
+          </Text>
+          {t("academySite.aboutSection.paragraph2.part3")}
         </Text>
 
         <Text
@@ -75,11 +80,15 @@ export default function About() {
             isMobile && styles.paragraphMobile,
           ]}
         >
-          Rather than graduating with only a qualification, students graduate
-          with a <Text style={styles.bold}>recognized German degree</Text>,{" "}
-          <Text style={styles.bold}>practical company experience</Text>, and
-          the confidence to demonstrate what they can do. That is the strength
-          of the iDual pathway.
+          {t("academySite.aboutSection.paragraph3.part1")}
+          <Text style={styles.bold}>
+            {t("academySite.aboutSection.paragraph3.part2")}
+          </Text>
+          {t("academySite.aboutSection.paragraph3.part3")}
+          <Text style={styles.bold}>
+            {t("academySite.aboutSection.paragraph3.part4")}
+          </Text>
+          {t("academySite.aboutSection.paragraph3.part5")}
         </Text>
 
         <Text
@@ -90,10 +99,13 @@ export default function About() {
             isMobile && styles.paragraphMobile,
           ]}
         >
-          We also assist students in identifying and applying for{" "}
-          <Text style={styles.bold}>scholarship opportunities</Text> offered by{" "}
+          {t("academySite.aboutSection.paragraph4.part1")}
           <Text style={styles.bold}>
-            IU International University of Applied Sciences.
+            {t("academySite.aboutSection.paragraph4.part2")}
+          </Text>
+          {t("academySite.aboutSection.paragraph4.part3")}
+          <Text style={styles.bold}>
+            {t("academySite.aboutSection.paragraph4.part4")}
           </Text>
         </Text>
       </View>
@@ -119,14 +131,14 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(2, 8, 23, 0.08)",
   },
 
- contentWrap: {
-  width: "100%",
-  maxWidth: 1160,
-  alignSelf: "center",
-  paddingHorizontal: 34,
-  paddingTop: 1,
-  paddingBottom: 86,
-},
+  contentWrap: {
+    width: "100%",
+    maxWidth: 1160,
+    alignSelf: "center",
+    paddingHorizontal: 34,
+    paddingTop: 1,
+    paddingBottom: 86,
+  },
 
   contentWrapTablet: {
     paddingHorizontal: 28,

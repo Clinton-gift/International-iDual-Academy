@@ -9,6 +9,7 @@ import {
   Linking,
   Platform,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const womanImage = require("../../assets/womanimage.webp");
 const Bachelorimg1 = require("../../assets/Bachelorimg1.webp");
@@ -22,139 +23,69 @@ const Baimg5 = require("../../assets/Baimg5.webp");
 const Baimg6 = require("../../assets/Baimg6.webp");
 const Baimg7 = require("../../assets/Baimg7.webp");
 
-const bachelorData = {
-  leftGroup: [
-    {
-      title: "BSc Computer Science with AI - 180 ECTS credits",
-      image: Bachelorimg1,
-      description:
-        "Future-ready tech degrees enhanced with Artificial Intelligence.",
-      bullets: [
-        "Combine Computer Science with Artificial Intelligence.",
-        "Career-focused teaching by industry-experienced professors.",
-        "Three pathways available",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "B.Sc. Computer Science - 180 ECTS credits",
-      image: Bachelorimg2,
-      description:
-        "Build strong foundations in software, systems, and modern computing.",
-      bullets: [
-        "Broad computer science curriculum.",
-        "180 ECTS credits.",
-        "Designed for versatile tech careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "B.Sc. Computer Science with Data Science - 180 ECTS credits",
-      image: Bachelorimg3,
-      description:
-        "Blend core computer science with data-driven analysis and decision-making.",
-      bullets: [
-        "Learn computing with data science focus.",
-        "180 ECTS credits.",
-        "Ideal for analytics and AI pathways.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-  ],
-  rightGroup: [
-    {
-      title: "B.A. Business Administration - 180 ECTS credits",
-      image: womanImage,
-      description:
-        "A strong business foundation for management, strategy, and leadership.",
-      bullets: [
-        "General business administration pathway.",
-        "180 ECTS credits.",
-        "Built for tomorrow’s business leaders.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "B.A. Business Administration with AI - 180 ECTS credits",
-      image: Baimg2,
-      description:
-        "Combine business knowledge with the growing impact of artificial intelligence.",
-      bullets: [
-        "Business administration with AI focus.",
-        "180 ECTS credits.",
-        "Designed for digital business futures.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "B.A. Business Administration with Business Analytics - 180 ECTS credits",
-      image: Baimg3,
-      description:
-        "Learn how to use business data for planning, strategy, and smarter decisions.",
-      bullets: [
-        "Business administration with analytics focus.",
-        "180 ECTS credits.",
-        "Great for data-driven business roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "B.A. Business Administration with Entrepreneurship - 180 ECTS credits",
-      image: Baimg4,
-      description:
-        "Develop the mindset and skills needed to build, launch, and grow ventures.",
-      bullets: [
-        "Entrepreneurship-focused business degree.",
-        "180 ECTS credits.",
-        "Ideal for founders and innovators.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "B.A. Business Administration with International Management - 180 ECTS credits",
-      image: Baimg5,
-      description:
-        "Prepare for leadership and management in global and cross-border business contexts.",
-      bullets: [
-        "International management specialisation.",
-        "180 ECTS credits.",
-        "Built for global business careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "B.A. Business Administration with Logistics - 180 ECTS credits",
-      image: Baimg6,
-      description:
-        "Focus on operations, supply chains, transport systems, and business efficiency.",
-      bullets: [
-        "Logistics-focused business pathway.",
-        "180 ECTS credits.",
-        "Strong fit for supply chain careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "B.A. Business Administration with Organisational Development and Change - 180 ECTS credits",
-      image: Baimg7,
-      description:
-        "Learn how to lead transformation, organisational improvement, and change processes.",
-      bullets: [
-        "Organisational change specialisation.",
-        "180 ECTS credits.",
-        "Designed for modern leadership roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-  ],
-};
-
 export default function BachelorPrograms({ isMobile, isTablet }) {
+  const { t } = useTranslation();
   const imageHeight = isMobile ? 150 : 255;
+
+  const bachelorTranslations = t("academySite.bachelorPrograms");
+  const exploreLabel = t("academySite.studyPrograms.exploreProgrammes");
+
+  const bachelorData = {
+    leftGroup: [
+      {
+        ...bachelorTranslations.leftGroup[0],
+        image: Bachelorimg1,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.leftGroup[1],
+        image: Bachelorimg2,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.leftGroup[2],
+        image: Bachelorimg3,
+        buttonText: exploreLabel,
+      },
+    ],
+    rightGroup: [
+      {
+        ...bachelorTranslations.rightGroup[0],
+        image: womanImage,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.rightGroup[1],
+        image: Baimg2,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.rightGroup[2],
+        image: Baimg3,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.rightGroup[3],
+        image: Baimg4,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.rightGroup[4],
+        image: Baimg5,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.rightGroup[5],
+        image: Baimg6,
+        buttonText: exploreLabel,
+      },
+      {
+        ...bachelorTranslations.rightGroup[6],
+        image: Baimg7,
+        buttonText: exploreLabel,
+      },
+    ],
+  };
 
   const [leftIndex, setLeftIndex] = useState(0);
   const [leftCardWidth, setLeftCardWidth] = useState(0);
@@ -175,8 +106,7 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
   const whatsappNumber = "659514970";
 
   const openWhatsApp = async () => {
-    const message =
-      "Hello, I would like to get more information about iDual Academy.";
+    const message = t("academySite.hero.whatsappMessage");
 
     const nativeUrl = `whatsapp://send?phone=237${whatsappNumber}&text=${encodeURIComponent(
       message

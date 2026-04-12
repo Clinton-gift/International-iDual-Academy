@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   useWindowDimensions,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 import BachelorPrograms from "./BachelorPrograms";
 import MasterPrograms from "./MasterPrograms";
 import MBAPrograms from "./MBAPrograms";
@@ -18,18 +19,34 @@ const bachelorIcon = require("../../assets/Bachelor.webp");
 const masterIcon = require("../../assets/Master.webp");
 const mbaIcon = require("../../assets/MBA.webp");
 
-const tabs = [
-  { key: "bachelor", label: "Bachelor", icon: bachelorIcon },
-  { key: "master", label: "Master", icon: masterIcon },
-  { key: "mba", label: "MBA", icon: mbaIcon },
-];
-
 export default function OurStudyPrograms({ selectedTab = "bachelor" }) {
   const { width } = useWindowDimensions();
+  const { t, currentLang } = useTranslation();
   const [activeTab, setActiveTab] = useState(selectedTab);
 
   const isMobile = width < 900;
   const isTablet = width >= 900 && width < 1200;
+
+  const tabs = useMemo(
+    () => [
+      {
+        key: "bachelor",
+        label: t("academySite.studyPrograms.tabs.bachelor"),
+        icon: bachelorIcon,
+      },
+      {
+        key: "master",
+        label: t("academySite.studyPrograms.tabs.master"),
+        icon: masterIcon,
+      },
+      {
+        key: "mba",
+        label: t("academySite.studyPrograms.tabs.mba"),
+        icon: mbaIcon,
+      },
+    ],
+    [t, currentLang]
+  );
 
   useEffect(() => {
     setActiveTab(selectedTab || "bachelor");
@@ -68,7 +85,7 @@ export default function OurStudyPrograms({ selectedTab = "bachelor" }) {
               isMobile && styles.headingMobile,
             ]}
           >
-            Our Study Programmes
+            {t("academySite.studyPrograms.heading")}
           </Text>
 
           <View

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   View,
   Text,
@@ -12,19 +12,12 @@ import {
   Linking,
   Platform,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const bgImage = require("../../assets/bgmg.webp");
 const ladyImage = require("../../assets/ladyimage.webp");
 const logoIcon = require("../../assets/logoicon.webp");
 const aboutTopBg = require("../../assets/abouttopbg.webp");
-
-const navItems = [
-  { key: "home", label: "Home" },
-  { key: "bachelor", label: "Bachelor", programTab: "bachelor" },
-  { key: "master", label: "Master", programTab: "master" },
-  { key: "mba", label: "MBA", programTab: "mba" },
-  { key: "about", label: "About" },
-];
 
 function MenuIcon() {
   return (
@@ -44,8 +37,52 @@ export default function ComputerScienceWithAI({
   onNavigateToAbout,
 }) {
   const { width, height } = useWindowDimensions();
+  const { t, currentLang, setLanguage } = useTranslation();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredNavKey, setHoveredNavKey] = useState(null);
+  const [languageModalVisible, setLanguageModalVisible] = useState(false);
+
+  const navItems = useMemo(
+    () => [
+      { key: "home", label: t("academySite.nav.home") },
+      {
+        key: "bachelor",
+        label: t("academySite.nav.bachelor"),
+        programTab: "bachelor",
+      },
+      {
+        key: "master",
+        label: t("academySite.nav.master"),
+        programTab: "master",
+      },
+      {
+        key: "mba",
+        label: t("academySite.nav.mba"),
+        programTab: "mba",
+      },
+      { key: "about", label: t("academySite.nav.about") },
+    ],
+    [t, currentLang]
+  );
+
+  const languageOptions = useMemo(
+    () => [
+      {
+        key: "en",
+        label: t("academySite.language.english"),
+        shortLabel: t("academySite.language.shortEn"),
+        flag: "🇬🇧",
+      },
+      {
+        key: "fr",
+        label: t("academySite.language.french"),
+        shortLabel: t("academySite.language.shortFr"),
+        flag: "🇫🇷",
+      },
+    ],
+    [t, currentLang]
+  );
 
   const isMobile = width < 900;
   const isTablet = width >= 900 && width < 1200;
@@ -65,8 +102,21 @@ export default function ComputerScienceWithAI({
   const logoWidth = isMobile ? 155 : isTablet ? 215 : 250;
   const logoHeight = isMobile ? 58 : isTablet ? 84 : 96;
 
-  const titleFontSize = isMobile ? 25 : isTablet ? 36 : isCompactDesktop ? 39 : 41;
-  const titleLineHeight = isMobile ? 34 : isTablet ? 43 : isCompactDesktop ? 47 : 49;
+  const titleFontSize = isMobile
+    ? 25
+    : isTablet
+    ? 36
+    : isCompactDesktop
+    ? 39
+    : 41;
+
+  const titleLineHeight = isMobile
+    ? 34
+    : isTablet
+    ? 43
+    : isCompactDesktop
+    ? 47
+    : 49;
 
   const subtitleFontSize = isMobile ? 12 : isTablet ? 20 : 22;
   const subtitleLineHeight = isMobile ? 18 : isTablet ? 27 : 29;
@@ -100,6 +150,10 @@ export default function ComputerScienceWithAI({
   const resolvedActiveNavKey =
     activeNavKey || (isAboutPage ? "about" : "home");
 
+  const currentLanguageOption =
+    languageOptions.find((item) => item.key === currentLang) ||
+    languageOptions[0];
+
   const handleNavPress = (item) => {
     if (item.key === "home") {
       onNavigateHome?.();
@@ -114,11 +168,27 @@ export default function ComputerScienceWithAI({
     }
   };
 
+  const handleLanguageSelect = async (languageKey) => {
+    await setLanguage(languageKey);
+    setLanguageModalVisible(false);
+  };
+
+  const openLanguageSelector = () => {
+    if (isMobile) {
+      setMobileMenuOpen(false);
+      setTimeout(() => {
+        setLanguageModalVisible(true);
+      }, 120);
+      return;
+    }
+
+    setLanguageModalVisible(true);
+  };
+
   const whatsappNumber = "659514970";
 
   const openWhatsApp = async () => {
-    const message =
-      "Hello, I would like to get more information about iDual Academy.";
+    const message = t("academySite.hero.whatsappMessage");
 
     const nativeUrl = `whatsapp://send?phone=237${whatsappNumber}&text=${encodeURIComponent(
       message
@@ -173,7 +243,9 @@ export default function ComputerScienceWithAI({
                       style={styles.mobileApplyNowButton}
                       onPress={openWhatsApp}
                     >
-                      <Text style={styles.mobileApplyNowText}>Apply Now</Text>
+                      <Text style={styles.mobileApplyNowText}>
+                        {t("academySite.hero.applyNow")}
+                      </Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity
@@ -206,7 +278,9 @@ export default function ComputerScienceWithAI({
                 >
                   <View style={styles.mobileAboutHeroOverlay} />
                   <View style={styles.mobileAboutHeroContent}>
-                    <Text style={styles.mobileAboutTitle}>About Us</Text>
+                    <Text style={styles.mobileAboutTitle}>
+                      {t("academySite.hero.aboutUs")}
+                    </Text>
                   </View>
                 </ImageBackground>
               ) : (
@@ -221,11 +295,13 @@ export default function ComputerScienceWithAI({
                         },
                       ]}
                     >
-                      Study from Cameroon and{"\n"}
-                      earn a recognized{"\n"}
-                      German degree with{"\n"}
-                      a scholarship at{"\n"}
-                      Germany&apos;s IU
+                      {t("academySite.hero.titleLine1")}
+                      {"\n"}
+                      {t("academySite.hero.titleLine2")}
+                      {"\n"}
+                      {t("academySite.hero.titleLine3")}
+                      {"\n"}
+                      {t("academySite.hero.titleLine4")}
                     </Text>
 
                     <Text
@@ -237,8 +313,7 @@ export default function ComputerScienceWithAI({
                         },
                       ]}
                     >
-                      International University{"\n"}
-                      of Applied Sciences.
+                      {t("academySite.hero.subtitle")}
                     </Text>
 
                     <View style={styles.mobileCtaStack}>
@@ -247,7 +322,9 @@ export default function ComputerScienceWithAI({
                         style={[styles.mobileCtaButton, styles.mobilePrimaryCta]}
                         onPress={openWhatsApp}
                       >
-                        <Text style={styles.mobilePrimaryCtaText}>Apply</Text>
+                        <Text style={styles.mobilePrimaryCtaText}>
+                          {t("academySite.hero.apply")}
+                        </Text>
                       </TouchableOpacity>
 
                       <TouchableOpacity
@@ -256,7 +333,7 @@ export default function ComputerScienceWithAI({
                         onPress={openWhatsApp}
                       >
                         <Text style={styles.mobileSecondaryCtaText}>
-                          Request{"\n"}Free Information
+                          {t("academySite.hero.requestFreeInformation")}
                         </Text>
                       </TouchableOpacity>
                     </View>
@@ -322,7 +399,9 @@ export default function ComputerScienceWithAI({
                           <View
                             style={[
                               styles.navAccent,
-                              isActive ? styles.navAccentActive : styles.navAccentHover,
+                              isActive
+                                ? styles.navAccentActive
+                                : styles.navAccentHover,
                             ]}
                           />
                         )}
@@ -337,7 +416,9 @@ export default function ComputerScienceWithAI({
                     style={[styles.headerButton, styles.primaryHeaderButton]}
                     onPress={openWhatsApp}
                   >
-                    <Text style={styles.headerButtonText}>Apply Now</Text>
+                    <Text style={styles.headerButtonText}>
+                      {t("academySite.hero.applyNow")}
+                    </Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -346,8 +427,22 @@ export default function ComputerScienceWithAI({
                     onPress={openWhatsApp}
                   >
                     <Text style={styles.headerButtonText}>
-                      Request Information
+                      {t("academySite.hero.requestInformation")}
                     </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    style={styles.languageSelectorButton}
+                    onPress={openLanguageSelector}
+                  >
+                    <Text style={styles.languageSelectorFlag}>
+                      {currentLanguageOption.flag}
+                    </Text>
+                    <Text style={styles.languageSelectorText}>
+                      {currentLanguageOption.shortLabel}
+                    </Text>
+                    <Text style={styles.languageSelectorChevron}>▾</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -372,7 +467,9 @@ export default function ComputerScienceWithAI({
                   <View style={styles.aboutHeroOverlay} />
 
                   <View style={styles.aboutHeroContent}>
-                    <Text style={styles.aboutHeroTitle}>About Us</Text>
+                    <Text style={styles.aboutHeroTitle}>
+                      {t("academySite.hero.aboutUs")}
+                    </Text>
                   </View>
                 </ImageBackground>
               ) : (
@@ -401,9 +498,11 @@ export default function ComputerScienceWithAI({
                         },
                       ]}
                     >
-                      Study from Cameroon and{"\n"}
-                      earn a recognized German degree{"\n"}
-                      with a scholarship at Germany&apos;s
+                      {t("academySite.hero.titleLine1")}
+                      {"\n"}
+                      {t("academySite.hero.titleLine2")}
+                      {"\n"}
+                      {t("academySite.hero.titleLine3")}
                     </Text>
 
                     <Text
@@ -415,7 +514,7 @@ export default function ComputerScienceWithAI({
                         },
                       ]}
                     >
-                      IU International University of Applied Sciences.
+                      {t("academySite.hero.subtitle")}
                     </Text>
 
                     <View style={styles.ctaRow}>
@@ -424,7 +523,9 @@ export default function ComputerScienceWithAI({
                         style={[styles.ctaButton, styles.primaryCtaButton]}
                         onPress={openWhatsApp}
                       >
-                        <Text style={styles.primaryCtaText}>Apply</Text>
+                        <Text style={styles.primaryCtaText}>
+                          {t("academySite.hero.apply")}
+                        </Text>
                       </TouchableOpacity>
 
                       <TouchableOpacity
@@ -433,7 +534,7 @@ export default function ComputerScienceWithAI({
                         onPress={openWhatsApp}
                       >
                         <Text style={styles.secondaryCtaText}>
-                          Request Free Information
+                          {t("academySite.hero.requestFreeInformation")}
                         </Text>
                       </TouchableOpacity>
                     </View>
@@ -508,13 +609,88 @@ export default function ComputerScienceWithAI({
 
                 <TouchableOpacity
                   activeOpacity={0.85}
+                  style={styles.mobileMenuLanguageButton}
+                  onPress={openLanguageSelector}
+                >
+                  <Text style={styles.mobileMenuLanguageFlag}>
+                    {currentLanguageOption.flag}
+                  </Text>
+                  <Text style={styles.mobileMenuLanguageText}>
+                    {currentLanguageOption.label}
+                  </Text>
+                  <Text style={styles.mobileMenuLanguageChevron}>▾</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  activeOpacity={0.85}
                   style={styles.mobileMenuSecondaryButton}
-                  onPress={() => setMobileMenuOpen(false)}
+                  onPress={openWhatsApp}
                 >
                   <Text style={styles.mobileMenuSecondaryButtonText}>
-                    Request Information
+                    {t("academySite.hero.requestInformation")}
                   </Text>
                 </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {languageModalVisible && (
+        <Modal
+          transparent
+          visible={languageModalVisible}
+          animationType="fade"
+          onRequestClose={() => setLanguageModalVisible(false)}
+        >
+          <View style={styles.languageModalRoot}>
+            <Pressable
+              style={styles.languageModalBackdrop}
+              onPress={() => setLanguageModalVisible(false)}
+            />
+
+            <View
+              pointerEvents="box-none"
+              style={[
+                styles.languageModalPortal,
+                isMobile
+                  ? styles.languageModalPortalMobile
+                  : styles.languageModalPortalDesktop,
+              ]}
+            >
+              <View
+                style={[
+                  styles.languageDropdown,
+                  isMobile && styles.languageDropdownMobile,
+                ]}
+              >
+                {languageOptions.map((language) => {
+                  const isSelected = language.key === currentLang;
+
+                  return (
+                    <TouchableOpacity
+                      key={language.key}
+                      activeOpacity={0.85}
+                      style={[
+                        styles.languageOption,
+                        isSelected && styles.languageOptionSelected,
+                      ]}
+                      onPress={() => handleLanguageSelect(language.key)}
+                    >
+                      <Text style={styles.languageOptionFlag}>
+                        {language.flag}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.languageOptionText,
+                          isSelected && styles.languageOptionTextSelected,
+                        ]}
+                      >
+                        {language.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
             </View>
           </View>
@@ -675,6 +851,39 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 15,
     fontWeight: "700",
+  },
+
+  languageSelectorButton: {
+    height: 46,
+    minWidth: 120,
+    borderRadius: 12,
+    paddingHorizontal: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.18)",
+    backgroundColor: "rgba(6, 17, 43, 0.94)",
+    marginLeft: 12,
+  },
+
+  languageSelectorFlag: {
+    fontSize: 20,
+    marginRight: 8,
+  },
+
+  languageSelectorText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "700",
+    marginRight: 8,
+  },
+
+  languageSelectorChevron: {
+    color: "#7CC3FF",
+    fontSize: 18,
+    fontWeight: "700",
+    marginTop: -2,
   },
 
   separator: {
@@ -908,6 +1117,36 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
 
+  mobileMenuLanguageButton: {
+    marginTop: 10,
+    minHeight: 44,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.18)",
+    backgroundColor: "rgba(73,162,255,0.08)",
+    paddingHorizontal: 12,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  mobileMenuLanguageFlag: {
+    fontSize: 18,
+    marginRight: 10,
+  },
+
+  mobileMenuLanguageText: {
+    flex: 1,
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "700",
+  },
+
+  mobileMenuLanguageChevron: {
+    color: "#7CC3FF",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+
   mobileMenuSecondaryButton: {
     marginTop: 8,
     minHeight: 44,
@@ -1028,5 +1267,79 @@ const styles = StyleSheet.create({
     lineHeight: 52,
     fontWeight: "500",
     textAlign: "center",
+  },
+
+  languageModalRoot: {
+    flex: 1,
+  },
+
+  languageModalBackdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "transparent",
+  },
+
+  languageModalPortal: {
+    position: "absolute",
+    alignItems: "flex-end",
+  },
+
+  languageModalPortalDesktop: {
+    top: 106,
+    right: 36,
+  },
+
+  languageModalPortalMobile: {
+    top: 88,
+    right: 14,
+    left: 14,
+    alignItems: "flex-end",
+  },
+
+  languageDropdown: {
+    width: 220,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(5, 14, 38, 0.98)",
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    shadowColor: "#000000",
+    shadowOpacity: 0.22,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 10,
+  },
+
+  languageDropdownMobile: {
+    width: 220,
+  },
+
+  languageOption: {
+    minHeight: 54,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  languageOptionSelected: {
+    backgroundColor: "rgba(73,162,255,0.14)",
+    borderWidth: 1,
+    borderColor: "rgba(73,162,255,0.28)",
+  },
+
+  languageOptionFlag: {
+    fontSize: 22,
+    marginRight: 12,
+  },
+
+  languageOptionText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "600",
+  },
+
+  languageOptionTextSelected: {
+    fontWeight: "800",
   },
 });

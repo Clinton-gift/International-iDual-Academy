@@ -9,6 +9,7 @@ import {
   Linking,
   Platform,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const MBAimg1 = require("../../assets/MBAimg1.webp");
 const MBAimg2 = require("../../assets/MBAimg2.webp");
@@ -23,169 +24,79 @@ const MBAimg10 = require("../../assets/MBAimg10.webp");
 const MBAimg11 = require("../../assets/MBAimg11.webp");
 const MBAimg12 = require("../../assets/MBAimg12.webp");
 
-const mbaData = {
-  leftGroup: [
-    {
-      title: "MBA - Master of Business Administration - 90 ECTS credits",
-      image: MBAimg1,
-      description:
-        "A comprehensive MBA designed to strengthen leadership, strategy, and business decision-making.",
-      bullets: [
-        "Comprehensive MBA pathway.",
-        "90 ECTS credits.",
-        "Built for future business leaders.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title: "MBA - One-year MBA - 60 ECTS credits",
-      image: MBAimg2,
-      description:
-        "An accelerated MBA option for focused postgraduate business development.",
-      bullets: [
-        "Accelerated one-year MBA route.",
-        "60 ECTS credits.",
-        "Ideal for fast-track professional growth.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-  ],
-  rightGroup: [
-    {
-      title:
-        "MBA - Masters of Business Administration with Artificial Intelligence - 90 ECTS credits",
-      image: MBAimg3,
-      description:
-        "Combine MBA-level business leadership with the growing impact of artificial intelligence.",
-      bullets: [
-        "MBA with AI specialisation.",
-        "90 ECTS credits.",
-        "Designed for digital business leadership.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with Business Analytics - 90 ECTS credits",
-      image: MBAimg4,
-      description:
-        "Develop management skills with strong analytical thinking for modern business decisions.",
-      bullets: [
-        "MBA with Business Analytics focus.",
-        "90 ECTS credits.",
-        "Built for data-driven leadership roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA -Master of Business Administration with Engineering Management- 90 ECTS credits",
-      image: MBAimg5,
-      description:
-        "Blend business administration with engineering leadership, operations, and project oversight.",
-      bullets: [
-        "MBA with Engineering Management pathway.",
-        "90 ECTS credits.",
-        "Strong fit for technical leadership careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with Finance & Accounting - 90 ECTS credits",
-      image: MBAimg6,
-      description:
-        "Strengthen financial, accounting, and strategic management skills at MBA level.",
-      bullets: [
-        "MBA with Finance & Accounting focus.",
-        "90 ECTS credits.",
-        "Designed for finance leadership roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with Healthcare Management - 90 ECTS credits",
-      image: MBAimg7,
-      description:
-        "Prepare for leadership in healthcare systems, operations, and service management.",
-      bullets: [
-        "MBA with Healthcare Management pathway.",
-        "90 ECTS credits.",
-        "Ideal for health sector leadership.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with Human Resource Management - 90 ECTS credits",
-      image: MBAimg8,
-      description:
-        "Develop leadership skills in people management, organisational development, and HR strategy.",
-      bullets: [
-        "MBA with HR Management specialisation.",
-        "90 ECTS credits.",
-        "Built for people and culture leadership.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with International Management - 90 ECTS credits",
-      image: MBAimg9,
-      description:
-        "Build business leadership skills for international markets, strategy, and global operations.",
-      bullets: [
-        "MBA with International Management focus.",
-        "90 ECTS credits.",
-        "Designed for global business careers.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with IT Management - 90 ECTS credits",
-      image: MBAimg10,
-      description:
-        "Combine executive business education with technology management and IT strategy.",
-      bullets: [
-        "MBA with IT Management pathway.",
-        "90 ECTS credits.",
-        "Strong fit for digital transformation roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with Organisational Psychology - 90 ECTS credits",
-      image: MBAimg11,
-      description:
-        "Learn to lead organisations through people insight, behaviour, and workplace strategy.",
-      bullets: [
-        "MBA with Organisational Psychology focus.",
-        "90 ECTS credits.",
-        "Built for leadership and people strategy roles.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-    {
-      title:
-        "MBA - Master of Business Administration with Supply Chain Management - 90 ECTS credits",
-      image: MBAimg12,
-      description:
-        "Focus on business leadership in supply chains, operations, logistics, and efficiency.",
-      bullets: [
-        "MBA with Supply Chain Management pathway.",
-        "90 ECTS credits.",
-        "Ideal for operations and logistics leadership.",
-      ],
-      buttonText: "Explore Programmes",
-    },
-  ],
-};
-
 export default function MBAPrograms({ isMobile, isTablet }) {
+  const { t } = useTranslation();
   const imageHeight = isMobile ? 150 : 255;
+
+  const mbaTranslations = t("academySite.mbaPrograms");
+  const exploreLabel = t("academySite.studyPrograms.exploreProgrammes");
+
+  const mbaData = {
+    leftGroup: [
+      {
+        ...mbaTranslations.leftGroup[0],
+        image: MBAimg1,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.leftGroup[1],
+        image: MBAimg2,
+        buttonText: exploreLabel,
+      },
+    ],
+    rightGroup: [
+      {
+        ...mbaTranslations.rightGroup[0],
+        image: MBAimg3,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[1],
+        image: MBAimg4,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[2],
+        image: MBAimg5,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[3],
+        image: MBAimg6,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[4],
+        image: MBAimg7,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[5],
+        image: MBAimg8,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[6],
+        image: MBAimg9,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[7],
+        image: MBAimg10,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[8],
+        image: MBAimg11,
+        buttonText: exploreLabel,
+      },
+      {
+        ...mbaTranslations.rightGroup[9],
+        image: MBAimg12,
+        buttonText: exploreLabel,
+      },
+    ],
+  };
 
   const [leftIndex, setLeftIndex] = useState(0);
   const [leftCardWidth, setLeftCardWidth] = useState(0);
@@ -206,8 +117,7 @@ export default function MBAPrograms({ isMobile, isTablet }) {
   const whatsappNumber = "659514970";
 
   const openWhatsApp = async () => {
-    const message =
-      "Hello, I would like to get more information about iDual Academy.";
+    const message = t("academySite.hero.whatsappMessage");
 
     const nativeUrl = `whatsapp://send?phone=237${whatsappNumber}&text=${encodeURIComponent(
       message

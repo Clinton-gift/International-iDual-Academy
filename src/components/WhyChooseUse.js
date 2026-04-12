@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   Image,
   useWindowDimensions,
 } from "react-native";
+import { useTranslation } from "../Languages/languages";
 
 const bgImage = require("../../assets/whyusbg.webp");
 const mobileBgImage = require("../../assets/mobilebg.webp");
@@ -14,34 +15,36 @@ const oneIcon = require("../../assets/oneicon.webp");
 const twoIcon = require("../../assets/twoicon.webp");
 const threeIcon = require("../../assets/threeicon.webp");
 
-const cards = [
-  {
-    id: "01",
-    icon: oneIcon,
-    title: "Prepare for Germany",
-    description:
-      "Use your studies to prepare for academic and professional opportunities in Germany.",
-  },
-  {
-    id: "02",
-    icon: twoIcon,
-    title: "Scholarship Opportunity",
-    description: "Opportunity to study on scholarship from €0.",
-  },
-  {
-    id: "03",
-    icon: threeIcon,
-    title: "50% Study, 50% Hands-On Experience",
-    description:
-      "Combine academic learning with practical company experience that prepares you for the real world.",
-  },
-];
-
 export default function WhyChooseUse() {
   const { width } = useWindowDimensions();
+  const { t, currentLang } = useTranslation();
 
   const isMobile = width < 900;
   const isTablet = width >= 900 && width < 1200;
+
+  const cards = useMemo(
+    () => [
+      {
+        id: "01",
+        icon: oneIcon,
+        title: t("academySite.whyChooseUs.cards.0.title"),
+        description: t("academySite.whyChooseUs.cards.0.description"),
+      },
+      {
+        id: "02",
+        icon: twoIcon,
+        title: t("academySite.whyChooseUs.cards.1.title"),
+        description: t("academySite.whyChooseUs.cards.1.description"),
+      },
+      {
+        id: "03",
+        icon: threeIcon,
+        title: t("academySite.whyChooseUs.cards.2.title"),
+        description: t("academySite.whyChooseUs.cards.2.description"),
+      },
+    ],
+    [t, currentLang]
+  );
 
   return (
     <View style={styles.section}>
@@ -64,7 +67,7 @@ export default function WhyChooseUse() {
               isMobile && styles.headingMobile,
             ]}
           >
-            Why Choose Us?
+            {t("academySite.whyChooseUs.heading")}
           </Text>
 
           {isMobile && <View style={styles.mobileHeadingLine} />}
@@ -77,7 +80,9 @@ export default function WhyChooseUse() {
                   styles.card,
                   isTablet && styles.cardTablet,
                   isMobile && styles.cardMobile,
-                  isMobile && index === cards.length - 1 && styles.lastCardMobile,
+                  isMobile &&
+                    index === cards.length - 1 &&
+                    styles.lastCardMobile,
                 ]}
               >
                 <Image
@@ -165,7 +170,6 @@ const styles = StyleSheet.create({
     lineHeight: 56,
     fontWeight: "700",
     marginBottom: 196,
-    
   },
 
   headingTablet: {
