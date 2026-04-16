@@ -11,17 +11,15 @@ import {
 } from "react-native";
 import { useTranslation } from "../Languages/languages";
 
-const womanImage = require("../../assets/womanimage.webp");
 const Bachelorimg1 = require("../../assets/Bachelorimg1.webp");
+const womanImage = require("../../assets/womanimage.webp");
 const Bachelorimg2 = require("../../assets/Bachelorimg2.webp");
 const Bachelorimg3 = require("../../assets/Bachelorimg3.webp");
-
 const Baimg2 = require("../../assets/Baimg2.webp");
 const Baimg3 = require("../../assets/Baimg3.webp");
 const Baimg4 = require("../../assets/Baimg4.webp");
 const Baimg5 = require("../../assets/Baimg5.webp");
 const Baimg6 = require("../../assets/Baimg6.webp");
-const Baimg7 = require("../../assets/Baimg7.webp");
 
 export default function BachelorPrograms({ isMobile, isTablet }) {
   const { t } = useTranslation();
@@ -34,54 +32,49 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
     leftGroup: [
       {
         ...bachelorTranslations.leftGroup[0],
-        image: Bachelorimg1,
-        buttonText: exploreLabel,
-      },
-      {
-        ...bachelorTranslations.leftGroup[1],
         image: Bachelorimg2,
         buttonText: exploreLabel,
       },
       {
-        ...bachelorTranslations.leftGroup[2],
-        image: Bachelorimg3,
+        ...bachelorTranslations.leftGroup[1],
+        image: womanImage,
         buttonText: exploreLabel,
       },
     ],
     rightGroup: [
       {
         ...bachelorTranslations.rightGroup[0],
-        image: womanImage,
+        image: Bachelorimg1,
         buttonText: exploreLabel,
       },
       {
         ...bachelorTranslations.rightGroup[1],
-        image: Baimg2,
+        image: Bachelorimg3,
         buttonText: exploreLabel,
       },
       {
         ...bachelorTranslations.rightGroup[2],
-        image: Baimg3,
+        image: Baimg2,
         buttonText: exploreLabel,
       },
       {
         ...bachelorTranslations.rightGroup[3],
-        image: Baimg4,
+        image: Baimg3,
         buttonText: exploreLabel,
       },
       {
         ...bachelorTranslations.rightGroup[4],
-        image: Baimg5,
+        image: Baimg4,
         buttonText: exploreLabel,
       },
       {
         ...bachelorTranslations.rightGroup[5],
-        image: Baimg6,
+        image: Baimg5,
         buttonText: exploreLabel,
       },
       {
         ...bachelorTranslations.rightGroup[6],
-        image: Baimg7,
+        image: Baimg6,
         buttonText: exploreLabel,
       },
     ],
@@ -290,6 +283,8 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
   );
 
   const renderCarouselCard = ({
+    title,
+    subtitle,
     data,
     scrollRef,
     cardWidth,
@@ -301,6 +296,7 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
     hasPrev,
     hasNext,
     dotsCount,
+    keyPrefix,
   }) => {
     return (
       <View
@@ -318,6 +314,25 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
           }
         }}
       >
+        <View style={styles.groupHeader}>
+          <Text
+            style={[styles.groupTitle, isMobile && styles.groupTitleMobile]}
+          >
+            {title}
+          </Text>
+
+          {!!subtitle && (
+            <Text
+              style={[
+                styles.groupSubtitle,
+                isMobile && styles.groupSubtitleMobile,
+              ]}
+            >
+              {subtitle}
+            </Text>
+          )}
+        </View>
+
         <ScrollView
           ref={scrollRef}
           horizontal
@@ -331,7 +346,7 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
         >
           {data.map((card, index) => (
             <View
-              key={`slide-${index}`}
+              key={`${keyPrefix}-slide-${index}`}
               style={[
                 styles.carouselSlide,
                 cardWidth ? { width: cardWidth } : styles.carouselSlideFallback,
@@ -344,7 +359,7 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
 
         <View
           pointerEvents="box-none"
-          style={[styles.carouselControlsLayer, { height: imageHeight }]}
+          style={[styles.carouselControlsLayer, { height: imageHeight + 76 }]}
         >
           {hasPrev && (
             <TouchableOpacity
@@ -392,7 +407,7 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
         <View style={styles.paginationRow}>
           {Array.from({ length: dotsCount }).map((_, index) => (
             <View
-              key={`dot-${index}`}
+              key={`${keyPrefix}-dot-${index}`}
               style={[
                 styles.paginationDot,
                 currentIndex === index && styles.paginationDotActive,
@@ -407,6 +422,8 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
   return (
     <View style={[styles.cardsRow, isMobile && styles.cardsColumn]}>
       {renderCarouselCard({
+        title: "General Programmes",
+        subtitle: "Core bachelor degree options",
         data: bachelorData.leftGroup,
         scrollRef: leftScrollRef,
         cardWidth: leftCardWidth,
@@ -418,9 +435,12 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
         hasPrev: hasLeftPrev,
         hasNext: hasLeftNext,
         dotsCount: leftSlidesCount,
+        keyPrefix: "bachelor-left",
       })}
 
       {renderCarouselCard({
+        title: "Specialised Programmes",
+        subtitle: "Focused bachelor study tracks",
         data: bachelorData.rightGroup,
         scrollRef: rightScrollRef,
         cardWidth: rightCardWidth,
@@ -432,6 +452,7 @@ export default function BachelorPrograms({ isMobile, isTablet }) {
         hasPrev: hasRightPrev,
         hasNext: hasRightNext,
         dotsCount: rightSlidesCount,
+        keyPrefix: "bachelor-right",
       })}
     </View>
   );
@@ -484,6 +505,39 @@ const styles = StyleSheet.create({
   carouselCard: {
     position: "relative",
     paddingBottom: 16,
+  },
+
+  groupHeader: {
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 8,
+    backgroundColor: "rgba(8, 18, 70, 0.58)",
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(124, 181, 255, 0.16)",
+  },
+
+  groupTitle: {
+    color: "#49F0EC",
+    fontSize: 13,
+    fontWeight: "800",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+    marginBottom: 3,
+  },
+
+  groupTitleMobile: {
+    fontSize: 11,
+  },
+
+  groupSubtitle: {
+    color: "rgba(255,255,255,0.72)",
+    fontSize: 12,
+    lineHeight: 18,
+  },
+
+  groupSubtitleMobile: {
+    fontSize: 11,
+    lineHeight: 16,
   },
 
   carouselSlide: {

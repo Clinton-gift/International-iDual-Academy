@@ -15,11 +15,9 @@ const Maimg1 = require("../../assets/Maimg1.webp");
 const Maimg2 = require("../../assets/Maimg2.webp");
 const Maimg3 = require("../../assets/Maimg3.webp");
 const Maimg4 = require("../../assets/Maimg4.webp");
-
 const Maimg5 = require("../../assets/Maimg5.webp");
 const Maimg6 = require("../../assets/Maimg6.webp");
 const Maimg7 = require("../../assets/Maimg7.webp");
-const Maimg8 = require("../../assets/Maimg8.webp");
 
 export default function MasterPrograms({ isMobile, isTablet }) {
   const { t } = useTranslation();
@@ -37,7 +35,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
       },
       {
         ...masterTranslations.leftGroup[1],
-        image: Maimg2,
+        image: Maimg4,
         buttonText: exploreLabel,
       },
       {
@@ -45,16 +43,11 @@ export default function MasterPrograms({ isMobile, isTablet }) {
         image: Maimg3,
         buttonText: exploreLabel,
       },
-      {
-        ...masterTranslations.leftGroup[3],
-        image: Maimg4,
-        buttonText: exploreLabel,
-      },
     ],
     rightGroup: [
       {
         ...masterTranslations.rightGroup[0],
-        image: Maimg5,
+        image: Maimg2,
         buttonText: exploreLabel,
       },
       {
@@ -69,7 +62,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
       },
       {
         ...masterTranslations.rightGroup[3],
-        image: Maimg8,
+        image: Maimg5,
         buttonText: exploreLabel,
       },
     ],
@@ -278,6 +271,8 @@ export default function MasterPrograms({ isMobile, isTablet }) {
   );
 
   const renderCarouselCard = ({
+    title,
+    subtitle,
     data,
     scrollRef,
     cardWidth,
@@ -307,6 +302,25 @@ export default function MasterPrograms({ isMobile, isTablet }) {
           }
         }}
       >
+        <View style={styles.groupHeader}>
+          <Text
+            style={[styles.groupTitle, isMobile && styles.groupTitleMobile]}
+          >
+            {title}
+          </Text>
+
+          {!!subtitle && (
+            <Text
+              style={[
+                styles.groupSubtitle,
+                isMobile && styles.groupSubtitleMobile,
+              ]}
+            >
+              {subtitle}
+            </Text>
+          )}
+        </View>
+
         <ScrollView
           ref={scrollRef}
           horizontal
@@ -333,7 +347,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
 
         <View
           pointerEvents="box-none"
-          style={[styles.carouselControlsLayer, { height: imageHeight }]}
+          style={[styles.carouselControlsLayer, { height: imageHeight + 76 }]}
         >
           {hasPrev && (
             <TouchableOpacity
@@ -396,6 +410,8 @@ export default function MasterPrograms({ isMobile, isTablet }) {
   return (
     <View style={[styles.cardsRow, isMobile && styles.cardsColumn]}>
       {renderCarouselCard({
+        title: "General Masters",
+        subtitle: "Core master degree options",
         data: masterData.leftGroup,
         scrollRef: leftScrollRef,
         cardWidth: leftCardWidth,
@@ -411,6 +427,8 @@ export default function MasterPrograms({ isMobile, isTablet }) {
       })}
 
       {renderCarouselCard({
+        title: "Specialised Masters",
+        subtitle: "Focused AI and advanced study tracks",
         data: masterData.rightGroup,
         scrollRef: rightScrollRef,
         cardWidth: rightCardWidth,
@@ -475,6 +493,39 @@ const styles = StyleSheet.create({
   carouselCard: {
     position: "relative",
     paddingBottom: 16,
+  },
+
+  groupHeader: {
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 8,
+    backgroundColor: "rgba(8, 18, 70, 0.58)",
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(124, 181, 255, 0.16)",
+  },
+
+  groupTitle: {
+    color: "#49F0EC",
+    fontSize: 13,
+    fontWeight: "800",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+    marginBottom: 3,
+  },
+
+  groupTitleMobile: {
+    fontSize: 11,
+  },
+
+  groupSubtitle: {
+    color: "rgba(255,255,255,0.72)",
+    fontSize: 12,
+    lineHeight: 18,
+  },
+
+  groupSubtitleMobile: {
+    fontSize: 11,
+    lineHeight: 16,
   },
 
   carouselSlide: {

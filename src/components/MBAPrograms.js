@@ -301,6 +301,8 @@ export default function MBAPrograms({ isMobile, isTablet }) {
   );
 
   const renderCarouselCard = ({
+    title,
+    subtitle,
     data,
     scrollRef,
     cardWidth,
@@ -330,6 +332,25 @@ export default function MBAPrograms({ isMobile, isTablet }) {
           }
         }}
       >
+        <View style={styles.groupHeader}>
+          <Text
+            style={[styles.groupTitle, isMobile && styles.groupTitleMobile]}
+          >
+            {title}
+          </Text>
+
+          {!!subtitle && (
+            <Text
+              style={[
+                styles.groupSubtitle,
+                isMobile && styles.groupSubtitleMobile,
+              ]}
+            >
+              {subtitle}
+            </Text>
+          )}
+        </View>
+
         <ScrollView
           ref={scrollRef}
           horizontal
@@ -356,7 +377,7 @@ export default function MBAPrograms({ isMobile, isTablet }) {
 
         <View
           pointerEvents="box-none"
-          style={[styles.carouselControlsLayer, { height: imageHeight }]}
+          style={[styles.carouselControlsLayer, { height: imageHeight + 76 }]}
         >
           {hasPrev && (
             <TouchableOpacity
@@ -419,6 +440,8 @@ export default function MBAPrograms({ isMobile, isTablet }) {
   return (
     <View style={[styles.cardsRow, isMobile && styles.cardsColumn]}>
       {renderCarouselCard({
+        title: "General MBAs",
+        subtitle: "Core MBA programme options",
         data: mbaData.leftGroup,
         scrollRef: leftScrollRef,
         cardWidth: leftCardWidth,
@@ -434,6 +457,8 @@ export default function MBAPrograms({ isMobile, isTablet }) {
       })}
 
       {renderCarouselCard({
+        title: "Specialised MBAs",
+        subtitle: "Industry-focused MBA tracks",
         data: mbaData.rightGroup,
         scrollRef: rightScrollRef,
         cardWidth: rightCardWidth,
@@ -498,6 +523,39 @@ const styles = StyleSheet.create({
   carouselCard: {
     position: "relative",
     paddingBottom: 16,
+  },
+
+  groupHeader: {
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 8,
+    backgroundColor: "rgba(8, 18, 70, 0.58)",
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(124, 181, 255, 0.16)",
+  },
+
+  groupTitle: {
+    color: "#49F0EC",
+    fontSize: 13,
+    fontWeight: "800",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+    marginBottom: 3,
+  },
+
+  groupTitleMobile: {
+    fontSize: 11,
+  },
+
+  groupSubtitle: {
+    color: "rgba(255,255,255,0.72)",
+    fontSize: 12,
+    lineHeight: 18,
+  },
+
+  groupSubtitleMobile: {
+    fontSize: 11,
+    lineHeight: 16,
   },
 
   carouselSlide: {
