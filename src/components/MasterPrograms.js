@@ -141,6 +141,17 @@ export default function MasterPrograms({ isMobile, isTablet }) {
     }
   }, [rightCardWidth, rightIndex]);
 
+  const getSafeIndexFromScroll = (event, fallbackWidth = 1, maxIndex = 0) => {
+    const visibleWidth =
+      event.nativeEvent.layoutMeasurement.width || fallbackWidth || 1;
+
+    const rawIndex = Math.round(
+      event.nativeEvent.contentOffset.x / visibleWidth
+    );
+
+    return Math.max(0, Math.min(rawIndex, maxIndex));
+  };
+
   const scrollLeftToIndex = (nextIndex) => {
     if (!leftCardWidth) return;
 
@@ -167,25 +178,45 @@ export default function MasterPrograms({ isMobile, isTablet }) {
     setRightIndex(safeIndex);
   };
 
-  const handleLeftMomentumEnd = (event) => {
-    const visibleWidth =
-      event.nativeEvent.layoutMeasurement.width || leftCardWidth || 1;
-
-    const nextIndex = Math.round(
-      event.nativeEvent.contentOffset.x / visibleWidth
+  const handleLeftScroll = (event) => {
+    const nextIndex = getSafeIndexFromScroll(
+      event,
+      leftCardWidth,
+      leftSlidesCount - 1
     );
 
+    if (nextIndex !== leftIndex) {
+      setLeftIndex(nextIndex);
+    }
+  };
+
+  const handleRightScroll = (event) => {
+    const nextIndex = getSafeIndexFromScroll(
+      event,
+      rightCardWidth,
+      rightSlidesCount - 1
+    );
+
+    if (nextIndex !== rightIndex) {
+      setRightIndex(nextIndex);
+    }
+  };
+
+  const handleLeftMomentumEnd = (event) => {
+    const nextIndex = getSafeIndexFromScroll(
+      event,
+      leftCardWidth,
+      leftSlidesCount - 1
+    );
     setLeftIndex(nextIndex);
   };
 
   const handleRightMomentumEnd = (event) => {
-    const visibleWidth =
-      event.nativeEvent.layoutMeasurement.width || rightCardWidth || 1;
-
-    const nextIndex = Math.round(
-      event.nativeEvent.contentOffset.x / visibleWidth
+    const nextIndex = getSafeIndexFromScroll(
+      event,
+      rightCardWidth,
+      rightSlidesCount - 1
     );
-
     setRightIndex(nextIndex);
   };
 
@@ -278,6 +309,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
     cardWidth,
     setCardWidth,
     currentIndex,
+    onScroll,
     onMomentumEnd,
     onPressPrev,
     onPressNext,
@@ -330,6 +362,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
           nestedScrollEnabled
           scrollEventThrottle={16}
           decelerationRate="fast"
+          onScroll={onScroll}
           onMomentumScrollEnd={onMomentumEnd}
         >
           {data.map((card, index) => (
@@ -417,6 +450,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
         cardWidth: leftCardWidth,
         setCardWidth: setLeftCardWidth,
         currentIndex: leftIndex,
+        onScroll: handleLeftScroll,
         onMomentumEnd: handleLeftMomentumEnd,
         onPressPrev: () => scrollLeftToIndex(leftIndex - 1),
         onPressNext: () => scrollLeftToIndex(leftIndex + 1),
@@ -434,6 +468,7 @@ export default function MasterPrograms({ isMobile, isTablet }) {
         cardWidth: rightCardWidth,
         setCardWidth: setRightCardWidth,
         currentIndex: rightIndex,
+        onScroll: handleRightScroll,
         onMomentumEnd: handleRightMomentumEnd,
         onPressPrev: () => scrollRightToIndex(rightIndex - 1),
         onPressNext: () => scrollRightToIndex(rightIndex + 1),
